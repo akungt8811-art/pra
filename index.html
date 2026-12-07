@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surat untukmu 💌</title>
+<style>
+:root{--bg:#fdf1e3;--ink:#4a2f1b;--env:#f3c98b;--env2:#e8b56a;--paper:#fffdf7;--accent:#d94f4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1612;--ink:#f6e6d2;--env:#c99a5b;--env2:#b3843f;--paper:#2a211b;--accent:#ff7a7a}}
+:root[data-theme="dark"]{--bg:#1d1612;--ink:#f6e6d2;--env:#c99a5b;--env2:#b3843f;--paper:#2a211b;--accent:#ff7a7a}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wrap{text-align:center;width:min(86vw,340px)}
+.hint{margin-top:22px;font-size:15px;opacity:.8;transition:opacity .3s}
+.env{position:relative;width:100%;aspect-ratio:4/3;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:bob 2s ease-in-out infinite}
+.env.open{animation:none}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.back{position:absolute;inset:0;background:var(--env2);border-radius:10px}
+.letter{position:absolute;left:6%;right:6%;top:8%;bottom:6%;background:var(--paper);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.2,.8,.2,1),height .9s;box-shadow:0 2px 8px #0003;z-index:1;overflow:hidden}
+.letter .cover{font-size:18px;opacity:.7}
+.front{position:absolute;inset:0;z-index:2;pointer-events:none}
+.flap{position:absolute;left:0;right:0;top:0;height:55%;z-index:3;transform-origin:top;transition:transform .6s ease,z-index 0s .3s;pointer-events:none}
+.flap svg,.front svg{width:100%;height:100%;display:block}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .letter{transform:translateY(-62%);height:150%;bottom:auto;top:8%;z-index:4}
+.env.open .letter .cover{display:none}
+.prank{display:none;text-align:center;padding:8px}
+.env.open .prank{display:block;animation:pop .6s .7s both}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+.prank svg{width:70%;max-width:190px;animation:wob .5s .9s infinite alternate ease-in-out}
+@keyframes wob{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.big{font-size:34px;font-weight:900;color:var(--accent);letter-spacing:1px;margin-top:2px}
+.sub{font-size:14px;opacity:.8}
+.env.open ~ .hint{opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Buka surat">
+    <div class="back"></div>
+    <div class="letter">
+      <div class="cover">💌 Untukmu…</div>
+      <div class="prank">
+        <svg viewBox="0 0 200 200" aria-label="Monyet lucu melet">
+          <circle cx="32" cy="104" r="24" fill="#8a5a34"/><circle cx="32" cy="104" r="13" fill="#f2c9a0"/>
+          <circle cx="168" cy="104" r="24" fill="#8a5a34"/><circle cx="168" cy="104" r="13" fill="#f2c9a0"/>
+          <circle cx="100" cy="98" r="70" fill="#8a5a34"/>
+          <path d="M60 80c0-18 18-26 40-14 22-12 40-4 40 14 0 22-14 30-40 30s-40-8-40-30z" fill="#f2c9a0"/>
+          <ellipse cx="100" cy="132" rx="40" ry="30" fill="#f2c9a0"/>
+          <circle cx="80" cy="84" r="9" fill="#fff"/><circle cx="82" cy="85" r="5" fill="#222"/>
+          <path d="M112 86q9-9 18 0" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="94" cy="112" rx="2.5" ry="3.5" fill="#6b4226"/><ellipse cx="106" cy="112" rx="2.5" ry="3.5" fill="#6b4226"/>
+          <path d="M72 126q28 14 56 0" stroke="#6b2d2d" stroke-width="4" fill="#7a2f2f" stroke-linecap="round"/>
+          <path d="M88 133h24v18a12 12 0 0 1-24 0z" fill="#ff7b9c"/>
+          <path d="M100 135v14" stroke="#e45b80" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="big">PRANK! 🤪</div>
+        <div class="sub">Hehe, kena kamu~</div>
+      </div>
+    </div>
+    <div class="front"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 0L200 170 400 0V300H0z" fill="var(--env)"/></svg></div>
+    <div class="flap"><svg viewBox="0 0 400 165" preserveAspectRatio="none"><path d="M0 0H400L200 165z" fill="var(--env)" stroke="var(--env2)" stroke-width="3"/></svg></div>
+  </div>
+  <div class="hint">Ada surat untukmu. Ketuk untuk membuka 💌</div>
+</div>
+<script>
+var e=document.getElementById('env');
+function go(){e.classList.add('open')}
+e.addEventListener('click',go);
+e.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' ')go()});
+</script>
+</body>
+</html>
